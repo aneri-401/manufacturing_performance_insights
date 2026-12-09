@@ -20,5 +20,12 @@ GROUP BY line
 ORDER BY total_minutes DESC;
 
 -- 3. Total downtime by facility and line
+SELECT
+    facility,
+    line,
+    SUM(downtime_minutes) AS total_minutes
+FROM downtime_data
+GROUP BY facility, line
+ORDER BY total_minutes DESC;
 
 -- 4. Highest downtime line within each facility
