@@ -29,3 +29,30 @@ GROUP BY facility, line
 ORDER BY total_minutes DESC;
 
 -- 4. Highest downtime line within each facility
+WITH line_downtime AS (
+    SELECT
+        line,
+        facility,
+        SUM(downtime_minutes) AS total_minutes
+    FROM downtime_data
+    GROUP BY line, facility
+),
+
+downtime_rank AS (
+    SELECT
+        line,
+        facility,
+        total_minutes,
+        ROW_NUMBER() OVER (
+            PARTITION BY facility
+            ORDER BY total_minutes DESC
+        ) AS rank_by_facility
+    FROM line_downtime
+)
+
+SELECT
+    facility,
+    line,
+    total_minutes
+FROM downtime_rank
+WHERE rank_by_facility = 1;
