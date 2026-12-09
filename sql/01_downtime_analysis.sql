@@ -12,6 +12,12 @@ GROUP BY downtime_reason
 ORDER BY total_minutes DESC;
 
 -- 2. Total downtime by production line
+SELECT
+    line,
+    SUM(downtime_minutes) AS total_minutes
+FROM downtime_data
+GROUP BY line
+ORDER BY total_minutes DESC;
 
 -- 3. Total downtime by facility and line
 
